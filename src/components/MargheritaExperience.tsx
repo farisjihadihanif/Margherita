@@ -70,11 +70,27 @@ export function MargheritaExperience() {
       if (!img || !img.complete || !img.naturalWidth) return;
       const cw = canvas.width;
       const ch = canvas.height;
-      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const dw = img.naturalWidth * scale;
-      const dh = img.naturalHeight * scale;
       ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+
+      if (cw < ch) {
+        const bgScale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+        const bw = img.naturalWidth * bgScale;
+        const bh = img.naturalHeight * bgScale;
+        ctx.save();
+        ctx.filter = 'blur(18px) brightness(0.42)';
+        ctx.drawImage(img, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
+        ctx.restore();
+
+        const fgScale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+        const fw = img.naturalWidth * fgScale;
+        const fh = img.naturalHeight * fgScale;
+        ctx.drawImage(img, (cw - fw) / 2, (ch - fh) / 2, fw, fh);
+      } else {
+        const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
     };
 
     const resizeCanvas = () => {

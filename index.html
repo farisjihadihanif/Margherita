@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Margherita</title>
+  <meta name="description" content="The visual chronicle of Pizza Margherita from ancient wood-fired flatbreads to Naples 1889 and around the world." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <meta name="theme-color" content="#1a1511" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-inner">
+      <img src="/favicon.svg" alt="" class="preloader-logo" width="52" height="52" />
+      <p class="preloader-brand">MARGHERITA · 1889</p>
+      <div class="preloader-meter"><div id="preloader-fill"></div></div>
+      <span id="preloader-pct" class="preloader-pct">0%</span>
+    </div>
+  </div>
+
+  <header class="hud-top">
+    <a href="#cinema-track" class="brand" aria-label="Margherita">
+      <img src="/favicon.svg" alt="" class="brand-emblem" width="26" height="26" />
+      <span class="brand-title">MARGHERITA</span>
+    </a>
+
+    <div class="hud-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="id">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="cinema-track" class="cinema-track">
+      <div id="cinema-pin" class="cinema-pin">
+        <canvas id="story-canvas" class="story-canvas"></canvas>
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+        <div class="cinema-vignette" aria-hidden="true"></div>
+
+        <div id="intro-overlay" class="intro-overlay">
+          <span class="intro-stamp">NAPOLI · EST. 1889</span>
+          <h1 class="intro-title">Margherita</h1>
+          <p class="intro-sub" id="intro-sub">Scroll down to unfold the story of the world's most iconic slice.</p>
+          <div class="scroll-hint">
+            <span class="scroll-mouse"><i></i></span>
+            <span id="scroll-label">Scroll to explore</span>
+          </div>
+        </div>
+
+        <div id="story-hud" class="story-hud">
+          <p id="hud-subtitle" class="hud-subtitle">Long ago, people baked flatbreads with simple toppings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="epilogue" class="epilogue-section">
+      <div class="epilogue-inner">
+        <div class="epilogue-head">
+          <span class="ep-tag">THE ROYAL FORMULA · 1889</span>
+          <h2 id="ep-title">Three Colors. One Timeless Craft.</h2>
+          <p id="ep-desc">Inspect the authentic ingredients crafted by Raffaele Esposito for Queen Margherita of Savoy.</p>
+        </div>
+
+        <div class="recipe-grid">
+          <button type="button" class="recipe-card is-active" data-ing="tomato">
+            <span class="rc-dot rc-red"></span>
+            <span class="rc-num">01</span>
+            <h3>San Marzano</h3>
+            <p data-ing-desc="tomato">Volcanic-soil crushed tomatoes representing the red of Italy.</p>
+          </button>
+          <button type="button" class="recipe-card" data-ing="mozzarella">
+            <span class="rc-dot rc-white"></span>
+            <span class="rc-num">02</span>
+            <h3>Mozzarella di Bufala</h3>
+            <p data-ing-desc="mozzarella">Fresh milky white islands melted over blistering stone.</p>
+          </button>
+          <button type="button" class="recipe-card" data-ing="basil">
+            <span class="rc-dot rc-green"></span>
+            <span class="rc-num">03</span>
+            <h3>Sweet Basil</h3>
+            <p data-ing-desc="basil">Aromatic green leaves completing the Italian tricolor.</p>
+          </button>
+          <button type="button" class="recipe-card" data-ing="dough">
+            <span class="rc-dot rc-gold"></span>
+            <span class="rc-num">04</span>
+            <h3>48h Tipo 00 Dough</h3>
+            <p data-ing-desc="dough">90 seconds at 485°C for an airy, leopard-spotted crust.</p>
+          </button>
+        </div>
+
+        <div class="epilogue-cta">
+          <button type="button" id="btn-replay" class="btn-vintage">
+            <span id="replay-label">Back to Top</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

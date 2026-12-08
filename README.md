@@ -16,20 +16,12 @@ Interactive editorial web chronicle built with **Next.js (App Router)**, **TypeS
 - Lenis Smooth Scroll
 - Three.js WebGL
 
-## Local Development
+## Copyright
 
-```bash
-npm install
-npm run dev
-```
+© 2026 Faris Jihadi Hanif Lubis. All rights reserved.
 
-Open `http://localhost:3001`.
+This repository is public for portfolio and review purposes only. No license is granted: you may view the code, but you may not copy, modify, redistribute, or use it in other projects without my written permission.
 
-## Production Build & Deploy
+Repositori ini dipublikasikan hanya untuk keperluan portofolio. Kode boleh dilihat, tetapi tidak boleh disalin, diubah, disebarkan, atau digunakan tanpa izin tertulis dari saya.
 
-```bash
-npm run build
-npm start
-```
-
-Deploy directly on [Vercel](https://vercel.com/new) — Next.js is auto-detected.
+Contact: [LinkedIn](https://www.linkedin.com/in/farisjihadihaniflubis/)

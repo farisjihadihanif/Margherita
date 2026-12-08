@@ -6,25 +6,34 @@
   --red: #c84023;
   --green: #476345;
   --gold: #e6a13c;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-body: "Lora", Georgia, serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background: var(--ink);
   color: var(--parchment);
-  font-family: var(--font-body);
+  font-family: var(--font-body), Georgia, serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-button { font: inherit; cursor: pointer; }
-a { color: inherit; text-decoration: none; }
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 .preloader {
   position: fixed;
@@ -50,7 +59,7 @@ a { color: inherit; text-decoration: none; }
 
 .preloader-brand {
   margin: 0 0 1.2rem;
-  font-family: var(--font-display);
+  font-family: var(--font-display), Georgia, serif;
   font-weight: 800;
   font-size: 1.3rem;
   letter-spacing: 0.1em;
@@ -64,15 +73,14 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 0.65rem;
 }
 
-#preloader-fill {
-  width: 0%;
+.preloader-fill {
   height: 100%;
   background: var(--red);
-  transition: width 120ms linear;
+  transition: width 100ms linear;
 }
 
 .preloader-pct {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--ink-soft);
@@ -88,17 +96,20 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   pointer-events: none;
 }
 
-.hud-top > * { pointer-events: auto; }
+.hud-top > * {
+  pointer-events: auto;
+}
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   padding: 0.38rem 0.95rem 0.38rem 0.45rem;
-  background: rgba(26, 21, 17, 0.76);
+  background: rgba(26, 21, 17, 0.78);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(230, 161, 60, 0.28);
   border-radius: 999px;
@@ -120,10 +131,42 @@ a { color: inherit; text-decoration: none; }
 }
 
 .brand-title {
-  font-family: var(--font-display);
+  font-family: var(--font-display), Georgia, serif;
   font-weight: 800;
   font-size: 0.92rem;
   letter-spacing: 0.08em;
+}
+
+.route-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  background: rgba(26, 21, 17, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 234, 213, 0.16);
+  border-radius: 999px;
+}
+
+.route-link {
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 234, 213, 0.74);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.route-link:hover {
+  color: var(--parchment);
+}
+
+.route-link.is-active {
+  background: var(--red);
+  color: #fff;
 }
 
 .hud-actions {
@@ -146,7 +189,7 @@ a { color: inherit; text-decoration: none; }
   background: transparent;
   color: rgba(244, 234, 213, 0.7);
   padding: 0.45rem 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
   font-weight: 700;
   transition: background-color 160ms ease, color 160ms ease;
@@ -214,7 +257,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .intro-stamp {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -226,7 +269,7 @@ a { color: inherit; text-decoration: none; }
 
 .intro-title {
   margin: 0 0 0.75rem;
-  font-family: var(--font-display);
+  font-family: var(--font-display), Georgia, serif;
   font-size: clamp(3.5rem, 11vw, 8.2rem);
   font-weight: 800;
   line-height: 0.96;
@@ -247,7 +290,7 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -291,7 +334,7 @@ a { color: inherit; text-decoration: none; }
 
 .hud-subtitle {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-display), Georgia, serif;
   font-style: italic;
   font-size: clamp(1.3rem, 3vw, 2.15rem);
   font-weight: 700;
@@ -300,10 +343,16 @@ a { color: inherit; text-decoration: none; }
   text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 2px 4px rgba(0, 0, 0, 0.9);
 }
 
-.epilogue-section {
+.epilogue-section,
+.editorial-page {
   background: var(--parchment);
   color: var(--ink);
-  padding: clamp(4.5rem, 9vw, 7rem) clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(5.5rem, 10vw, 7.5rem) clamp(1.25rem, 4vw, 3rem);
+  min-height: 100svh;
+}
+
+.epilogue-section {
+  min-height: auto;
   border-top: 6px solid var(--red);
 }
 
@@ -314,22 +363,24 @@ a { color: inherit; text-decoration: none; }
 
 .epilogue-head {
   text-align: center;
-  max-width: 660px;
-  margin: 0 auto 3rem;
+  max-width: 680px;
+  margin: 0 auto 3.25rem;
 }
 
 .ep-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--red);
 }
 
+.epilogue-head h1,
 .epilogue-head h2 {
   margin: 0.5rem 0 0.75rem;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1.1;
 }
 
 .epilogue-head p {
@@ -369,6 +420,7 @@ a { color: inherit; text-decoration: none; }
   border: 1.5px solid var(--ink);
   margin-bottom: 0.75rem;
 }
+
 .rc-red { background: var(--red); }
 .rc-white { background: #fff; }
 .rc-green { background: var(--green); }
@@ -378,14 +430,14 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
   color: var(--ink-soft);
 }
 
 .recipe-card h3 {
   margin: 0 0 0.5rem;
-  font-family: var(--font-display);
+  font-family: var(--font-display), Georgia, serif;
   font-size: 1.25rem;
 }
 
@@ -396,7 +448,49 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.55;
 }
 
-.epilogue-cta { text-align: center; }
+.timeline-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 820px;
+  margin: 0 auto 3rem;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #fbf5e8;
+  border: 1.5px solid rgba(26, 21, 17, 0.16);
+  border-radius: 6px;
+}
+
+.timeline-era {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.08em;
+}
+
+.timeline-row h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+}
+
+.timeline-row p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.epilogue-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
 
 .btn-vintage {
   display: inline-flex;
@@ -405,7 +499,7 @@ a { color: inherit; text-decoration: none; }
   padding: 0.9rem 1.75rem;
   background: var(--red);
   color: #fff;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -415,6 +509,11 @@ a { color: inherit; text-decoration: none; }
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
+.btn-vintage-outline {
+  background: #fbf5e8;
+  color: var(--ink);
+}
+
 .btn-vintage:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--ink);
@@ -422,8 +521,10 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 860px) {
   .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-nav { display: none; }
 }
 
-@media (max-width: 540px) {
-  .recipe-grid { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .recipe-grid,
+  .timeline-row { grid-template-columns: 1fr; }
 }

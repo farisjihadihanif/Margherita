@@ -30,27 +30,3 @@ margherita/
 ├── package.json    # Local scripts
 └── vercel.json     # Vercel routing & edge cache headers
 ```
-
-## Run Locally
-
-Requires Node.js 18+.
-
-```bash
-npm start
-```
-
-Open `http://127.0.0.1:3001` in your browser.
-
-## Deploy to Vercel
-
-Option 1 — **Vercel CLI**:
-
-```bash
-npx vercel --prod
-```
-
-Option 2 — **GitHub Integration**:
-
-1. Push this folder to a GitHub repository.
-2. Import the repository in [Vercel](https://vercel.com/new).
-3. Set **Framework Preset** to `Other` and leave **Build Command** empty, then click **Deploy**.

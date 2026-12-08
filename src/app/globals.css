@@ -551,6 +551,8 @@ a {
 }
 
 @media (max-width: 560px) {
+  .cinema-pin { background: #efe3ca; }
+  .cinema-vignette { display: none; }
   .brand-title { font-size: 0.8rem; }
   .brand-emblem { width: 22px; height: 22px; }
   .lang-btn { padding: 0.38rem 0.62rem; font-size: 0.68rem; }
@@ -558,14 +560,17 @@ a {
   .intro-stamp { font-size: 0.68rem; letter-spacing: 0.14em; }
   .intro-sub { font-size: 0.92rem; margin-bottom: 1.5rem; }
   .story-hud {
-    bottom: max(1.35rem, env(safe-area-inset-bottom));
+    bottom: max(2rem, env(safe-area-inset-bottom));
     width: min(92vw, 480px);
-    padding: 0.65rem 0.95rem;
-    border-radius: 12px;
-    background: rgba(20, 15, 11, 0.52);
-    backdrop-filter: blur(8px);
+    padding: 0 0.75rem;
+    background: transparent;
+    backdrop-filter: none;
   }
-  .hud-subtitle { font-size: clamp(1.02rem, 4.4vw, 1.35rem); }
+  .hud-subtitle {
+    font-size: clamp(1.08rem, 4.6vw, 1.4rem);
+    color: var(--ink);
+    text-shadow: none;
+  }
   .recipe-grid,
   .timeline-row { grid-template-columns: 1fr; }
   .timeline-row { gap: 0.55rem; padding: 1.15rem; }

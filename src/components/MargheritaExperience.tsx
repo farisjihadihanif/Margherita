@@ -70,11 +70,38 @@ export function MargheritaExperience() {
       if (!img || !img.complete || !img.naturalWidth) return;
       const cw = canvas.width;
       const ch = canvas.height;
-      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const dw = img.naturalWidth * scale;
-      const dh = img.naturalHeight * scale;
       ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+
+      if (cw < ch) {
+        // Warm parchment canvas so the full uncropped 16:9 collage blends seamlessly on mobile
+        ctx.fillStyle = '#efe3ca';
+        ctx.fillRect(0, 0, cw, ch);
+        const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = (cw - dw) / 2;
+        const dy = (ch - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+
+        // Soft parchment edge feathering top & bottom so there is no hard frame border
+        const feather = Math.max(24, dh * 0.12);
+        const topGrad = ctx.createLinearGradient(0, dy, 0, dy + feather);
+        topGrad.addColorStop(0, '#efe3ca');
+        topGrad.addColorStop(1, 'rgba(239, 227, 202, 0)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, dy - 2, cw, feather + 2);
+
+        const botGrad = ctx.createLinearGradient(0, dy + dh - feather, 0, dy + dh);
+        botGrad.addColorStop(0, 'rgba(239, 227, 202, 0)');
+        botGrad.addColorStop(1, '#efe3ca');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, dy + dh - feather, cw, feather + 2);
+      } else {
+        const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
     };
 
     const resizeCanvas = () => {
